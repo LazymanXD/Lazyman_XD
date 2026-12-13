@@ -1,0 +1,711 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAST III SINS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="prefetch" href="index.html">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #000000;
+      --bg-mid: #2a0a15;
+      --bg-bottom: #4a1a25;
+      --bone: #f2dfd8;
+      --dusty-rose: #d9a7b0;
+      --muted-plum: #8c4a60;
+      --deep-crimson: #541d31;
+      --text-main: #e8d8d5;
+      --text-muted: #9e8287;
+      --border-subtle: rgba(217, 167, 176, 0.16);
+      --scale-factor: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      min-height: auto;
+      width: 100%;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-text-size-adjust: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Proportional Desktop-on-Mobile Wrapper */
+    #desktop-viewport {
+      width: 1180px;
+      transform-origin: top left;
+      position: relative;
+      z-index: 5;
+      margin: 0 auto;
+      height: auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: auto;
+      width: 1180px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      text-align: center;
+    }
+
+    @media (min-width: 1180px) {
+      .hero {
+        padding-top: 10rem;
+      }
+    }
+
+    /* Mobile-specific hero centering */
+    @media (max-width: 1179px) {
+      .hero {
+        min-height: 100vh;
+        min-height: 100dvh;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 70vh;
+        padding-bottom: 2rem;
+      }
+
+      .logo-container {
+        margin: 0 auto 2rem;
+      }
+    }
+
+    .logo-container {
+      width: 960px;
+      margin: 0 auto 2.5rem;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.85));
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .logo-container:hover {
+      transform: scale(1.015);
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+      object-fit: contain;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: row;
+      gap: 1.25rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-primary {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #0b0407;
+      background: linear-gradient(135deg, #f3e1db 0%, #d49fa9 100%);
+      border: 1px solid #f3e1db;
+      padding: 1rem 2.35rem;
+      cursor: pointer;
+      text-decoration: none;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      transition: all 0.3s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ffffff 0%, #e5b7c0 100%);
+      box-shadow: 0 0 28px rgba(217, 167, 176, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bone);
+      background: rgba(24, 9, 15, 0.65);
+      border: 1px solid rgba(217, 167, 176, 0.38);
+      padding: 1rem 2.35rem;
+      cursor: pointer;
+      text-decoration: none;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      transition: all 0.3s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--bone);
+      background: rgba(84, 29, 49, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile-specific button sizing */
+    @media (max-width: 1179px) {
+      .btn-primary,
+      .btn-secondary {
+        font-size: 1.5rem;
+        padding: 1.75rem 4rem;
+        letter-spacing: 0.4em;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    /* Main Content Container */
+    .content-wrapper {
+      width: 1120px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 0;
+    }
+
+    /* Mobile-specific content spacing */
+    @media (max-width: 1179px) {
+      .content-wrapper {
+        padding-top: 45rem;
+        gap: 2rem;
+        padding-bottom: 0;
+      }
+
+      #chapters {
+        margin-bottom: 0;
+        padding-bottom: 15rem;
+        padding-top: 14rem;
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .content-wrapper {
+        padding-top: 18rem;
+      }
+
+      #chapters {
+        padding-top: 8rem;
+        padding-bottom: 15rem;
+      }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    .section-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bone);
+    }
+
+    .divider-line {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--dusty-rose), transparent);
+      margin: 0.5rem auto 0;
+    }
+
+    /* Characters Grid - Identical 3-Column Layout on PC & Mobile */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .char-card {
+      background: linear-gradient(165deg, rgba(22, 8, 14, 0.88) 0%, rgba(44, 15, 27, 0.55) 100%);
+      border: 1px solid var(--border-subtle);
+      padding: 2.25rem 2rem;
+      position: relative;
+      transition: all 0.35s ease;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    }
+
+    .char-card:hover {
+      border-color: rgba(217, 167, 176, 0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .char-numeral {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--muted-plum);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .char-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--bone);
+      margin-bottom: 0.35rem;
+    }
+
+    .char-epithet {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--dusty-rose);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .char-bio {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Chapters Section - remove bottom space */
+    #chapters {
+      margin-bottom: 0;
+    }
+
+    #chapters .section-header {
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    #chapters .section-header {
+      margin-bottom: 0.5rem;
+    }
+
+    .chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .chapter-item {
+      background: rgba(16, 6, 10, 0.78);
+      border: 1px solid var(--border-subtle);
+      padding: 1.65rem 2rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1.75rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      touch-action: manipulation;
+    }
+
+    .chapter-item:hover {
+      background: rgba(54, 18, 33, 0.45);
+      border-color: rgba(217, 167, 176, 0.48);
+      transform: translateX(6px);
+    }
+
+    .chapter-roman {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--dusty-rose);
+      min-width: 3.2rem;
+      text-align: center;
+    }
+
+    .chapter-info h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--bone);
+      margin-bottom: 0.35rem;
+    }
+
+    .chapter-info p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .chapter-info p:empty {
+      display: none;
+    }
+
+    .chapter-action {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+      border: 1px solid rgba(217, 167, 176, 0.3);
+      padding: 0.55rem 1.1rem;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .chapter-item:hover .chapter-action {
+      background: var(--bone);
+      color: #0b0407;
+      border-color: var(--bone);
+    }
+
+    /* Reader Modal - Mobile-Friendly Fixed Overlay */
+    .reader-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .reader-modal.active {
+      display: flex;
+    }
+
+    .reader-box {
+      border: 1px solid rgba(217, 167, 176, 0.35);
+      width: min(720px, 94vw);
+      max-height: 85vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .reader-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      background: none;
+      border: none;
+      color: var(--dusty-rose);
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      padding: 0.35rem 0.6rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .reader-chapter-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--dusty-rose);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .reader-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      color: var(--bone);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .reader-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.12rem, 3.2vw, 1.25rem);
+      line-height: 1.85;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .reader-body img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .reader-body .reader-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="desktop-viewport">
+    <!-- Hero Section with Exact Logo Typography -->
+    <section class="hero">
+      <div class="logo-container" aria-label="MANGA TITLE">
+        <img class="logo-svg" id="manga-logo" src="assets/title.webp" alt="MANGA TITLE" />
+      </div>
+
+      <div class="hero-actions">
+        <a href="#chapters" class="btn-primary" onclick="scrollToTarget(event, 'chapters')">READ NOW</a>
+        <a href="index.html" class="btn-secondary">BACK HOME</a>
+      </div>
+    </section>
+
+    <!-- Characters Info & Chapters -->
+    <main class="content-wrapper">
+      <!-- Characters Section -->
+      <section id="characters">
+        <div class="section-header">
+          <span class="section-eyebrow">DRAMATIS PERSONAE</span>
+          <h2 class="section-title">CHARACTERS</h2>
+          <div class="divider-line"></div>
+        </div>
+
+        <div class="characters-grid">
+          <article class="char-card">
+            <span class="char-numeral"></span>
+            <h3 class="char-name"></h3>
+            <span class="char-epithet"></span>
+            <p class="char-bio"></p>
+          </article>
+
+          <article class="char-card">
+            <span class="char-numeral"></span>
+            <h3 class="char-name"></h3>
+            <span class="char-epithet"></span>
+            <p class="char-bio"></p>
+          </article>
+
+          <article class="char-card">
+            <span class="char-numeral"></span>
+            <h3 class="char-name"></h3>
+            <span class="char-epithet"></span>
+            <p class="char-bio"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chapters Section -->
+      <section id="chapters">
+        <div class="section-header">
+          <span class="section-eyebrow">THE CHRONICLE</span>
+          <h2 class="section-title">CHAPTERS</h2>
+          <div class="divider-line"></div>
+        </div>
+
+        <div class="chapters-list" id="chapters-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Chapter Reader Modal (Always readable & touch-friendly on Mobile & PC) -->
+  <div class="reader-modal" id="reader-modal" onclick="closeModalOnBg(event)">
+    <div class="reader-box">
+      <button class="reader-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <span class="reader-chapter-tag" id="modal-tag">CHAPTER</span>
+      <h3 class="reader-title" id="modal-title"></h3>
+      <div class="reader-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const DESIGN_WIDTH = 1180;
+    const viewportWrapper = document.getElementById('desktop-viewport');
+
+    function syncProportionalLayout() {
+      const screenWidth = document.documentElement.clientWidth || window.innerWidth;
+      if (screenWidth < DESIGN_WIDTH) {
+        const scale = screenWidth / DESIGN_WIDTH;
+        viewportWrapper.style.height = 'auto';
+        const naturalHeight = viewportWrapper.offsetHeight;
+        viewportWrapper.style.transform = `scale(${scale})`;
+        viewportWrapper.style.height = `${naturalHeight * scale}px`;
+        viewportWrapper.style.margin = '0 auto';
+        document.body.style.height = 'auto';
+      } else {
+        viewportWrapper.style.transform = 'none';
+        viewportWrapper.style.height = '';
+        viewportWrapper.style.margin = '0 auto';
+        document.body.style.height = 'auto';
+      }
+    }
+
+    let resizeTick = false;
+    window.addEventListener('resize', () => {
+      if (!resizeTick) {
+        resizeTick = true;
+        requestAnimationFrame(() => {
+          resizeTick = false;
+          syncProportionalLayout();
+        });
+      }
+    });
+    window.addEventListener('load', syncProportionalLayout);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncProportionalLayout);
+    }
+    syncProportionalLayout();
+
+    function scrollToTarget(e, targetId) {
+      e.preventDefault();
+      const el = document.getElementById(targetId);
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        window.scrollTo({ top: rect.top + scrollTop - 24, behavior: 'smooth' });
+      }
+    }
+
+    // Manga data — chapters mirror index.html
+    const MANGA_DATA = {
+      'last3sins': {
+        title: 'LAST III SINS',
+        logo: 'assets/title.webp',
+        chapters: [
+          { name: 'CHAPTER 1', pages: ['./1/1.webp', './1/2.webp', './1/3.webp', './1/4.webp', './1/5.webp', './1/6.webp'] },
+          { name: 'EXTRA', pages: ['./1/extra1/3.1 - Copy.webp', './1/extra1/5.2.webp', './1/extra1/5.3.webp', './1/extra1/6.1.webp', './1/extra1/6.2.webp', './1/extra1/6.3111.webp', './1/extra1/HFhGar0bQAETqpE.webp'] },
+          { name: 'CONCEPT', pages: ['./1/one/1.webp', './1/one/2.webp', './1/one/3.webp', './1/one/3.1.webp', './1/one/4.webp', './1/one/5.webp', './1/one/6.webp', './1/one/7.webp', './1/one/8.webp', './1/one/9.webp'] }
+        ]
+      },
+      'witchs-end': {
+        title: "WITCH'S END",
+        logo: 'assets/manga (1).webp',
+        chapters: [
+          { name: 'CHAPTER 1', pages: ['./2/manga (1)_002.webp', './2/manga (1)_003.webp', './2/manga (1)_004.webp', './2/manga (1)_005.webp', './2/manga (1)_006.webp', './2/manga (1)_007.webp', './2/manga (1)_008.webp', './2/manga (1)_009.webp', './2/manga (1)_010.webp', './2/manga (1)_011.webp'] },
+          { name: 'EXTRA', pages: ['./2/extra1/Untitled6_20260404160901.webp', './2/extra1/image.webp', './2/extra1/manga (1).webp', './2/extra1/manga (1)_001.webp', './2/extra1/manga (1)_002.webp', './2/extra1/manga (1)_003.webp', './2/extra1/manga (1)_004.webp', './2/extra1/manga (1)_005.webp', './2/extra1/manga (1)_006.webp', './2/extra1/manga (1)_007.webp', './2/extra1/manga (1)_012.webp', './2/extra1/manga (1)_013.webp', './2/extra1/manga (1)_014.webp', './2/extra1/manga (1)_015.webp', './2/extra1/manga (1)_017.webp', './2/extra1/manga (1)_018.webp', './2/extra1/manga (1)_019.webp', './2/extra1/manga (1)_020.webp', './2/extra1/manga (1)_021.webp', './2/extra1/manga (1)_022.webp', './2/extra1/manga (1)_023.webp', './2/extra1/manga (1)_025.webp', './2/extra1/manga (1)_026.webp', './2/extra1/manga (1)_027.webp', './2/extra1/manga (1)_028.webp', './2/extra1/manga (1)_030.webp'] }
+        ]
+      },
+      'ms-silhouette': {
+        title: 'MS. SILHOUETTE',
+        logo: 'assets/PAGE (10).webp',
+        chapters: [
+          { name: 'CHAPTER 1', pages: ['./4/PAGE_001.webp', './4/Ms%20silhouette_002.webp', './4/Ms%20silhouette_003.webp', './4/Ms%20silhouette_004.webp', './4/Ms%20silhouette_005.webp', './4/Ms%20silhouette_006.webp', './4/Ms%20silhouette_007.webp', './4/Ms%20silhouette_008.webp', './4/Ms%20silhouette_009.webp', './4/Ms%20silhouette_010.webp', './4/Ms%20silhouette_011.webp', './4/Ms%20silhouette_012.webp', './4/Ms%20silhouette_013.webp', './4/Z%20PAGE.webp'] },
+          { name: 'CONCEPT', pages: ['./3/extra(concept)/4.webp', './3/extra(concept)/5.webp', './3/extra(concept)/6.webp', './3/extra(concept)/7.webp'] }
+        ]
+      },
+      'carrion-girls': {
+        title: 'CARRION GIRLS',
+        logo: 'assets/carrion girls.webp',
+        chapters: [
+          { name: 'CHAPTER 1', pages: [] }
+        ]
+      },
+      'showerthoughts': {
+        title: 'SHOWERTHOUGHTS',
+        logo: 'assets/SHOWERTHOUGHTS.webp',
+        chapters: [
+          { name: 'CHAPTER 1', pages: [] }
+        ]
+      }
+    };
+
+    const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+    const ALIASES = {
+      'last3sins': 'last3sins', 'last': 'last3sins', 'lastiiisn': 'last3sins', 'lastiiisins': 'last3sins',
+      'witchs-end': 'witchs-end', 'witch': 'witchs-end', 'witchsend': 'witchs-end',
+      'ms-silhouette': 'ms-silhouette', 'mssilhouette': 'ms-silhouette', 'silhouette': 'ms-silhouette', 'ms': 'ms-silhouette',
+      'carrion-girls': 'carrion-girls', 'carrion': 'carrion-girls', 'carriongirls': 'carrion-girls',
+      'showerthoughts': 'showerthoughts', 'shower': 'showerthoughts'
+    };
+
+    function currentManga() {
+      const param = new URLSearchParams(window.location.search).get('manga') || '';
+      const key = ALIASES[param.toLowerCase().replace(/[^a-z0-9]/g, '')] || ALIASES[param.toLowerCase()] || 'last3sins';
+      return MANGA_DATA[key];
+    }
+
+    const manga = currentManga();
+    let currentChapters = manga.chapters;
+
+    document.title = manga.title;
+    const logo = document.getElementById('manga-logo');
+    logo.src = manga.logo;
+    logo.alt = manga.title;
+    document.querySelector('.logo-container').setAttribute('aria-label', manga.title);
+
+    const list = document.getElementById('chapters-list');
+    currentChapters.forEach((ch, i) => {
+      const item = document.createElement('div');
+      item.className = 'chapter-item';
+      item.onclick = () => openChapter(i);
+      item.innerHTML =
+        `<div class="chapter-roman">${ROMAN[i] || i + 1}</div>` +
+        `<div class="chapter-info"><h3>${ch.name}</h3><p></p></div>` +
+        `<span class="chapter-action">READ CHAPTER</span>`;
+      list.appendChild(item);
+    });
+
+    function openChapter(index) {
+      const ch = currentChapters[index];
+      document.getElementById('modal-tag').textContent = `${manga.title} // ${ROMAN[index] || index + 1}`;
+      document.getElementById('modal-title').textContent = ch.name;
+      const body = document.getElementById('modal-body');
+      body.innerHTML = '';
+      if (ch.pages && ch.pages.length) {
+        ch.pages.forEach(src => {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `${ch.name} page`;
+          img.loading = 'lazy';
+          body.appendChild(img);
+        });
+      } else {
+        body.innerHTML = '<p class="reader-note">This chapter is coming soon.</p>';
+      }
+      document.getElementById('reader-modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('reader-modal').classList.remove('active');
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target.id === 'reader-modal') {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
