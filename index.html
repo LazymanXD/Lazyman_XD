@@ -8412,9 +8412,15 @@ For the Ashford Historical Society. Corrections to the third edition should be d
       c >= 6 ? C(!1) : 5 !== c ? 4 !== c ? 3 !== c ? 2 !== c ? 1 !== c || v() : E() : I() : T() : L()
      }()
     }(), btn1.addEventListener("click", () => toggleFeature("book")), deckToggleBtn.addEventListener("click", () => toggleFeature("deck")), btn3.addEventListener("click", () => {
-      window.__ckEnterManga && window.__ckEnterManga(), toggleFeature("manga")
+      try {
+        window.__ckEnterManga && window.__ckEnterManga()
+      } catch (e) {}
+      toggleFeature("manga")
      }), chatToggleBtn.addEventListener("click", () => {
-      window.__ckSendSpritesToMain && window.__ckSendSpritesToMain(), toggleFeature("chat")
+      try {
+        window.__ckSendSpritesToMain && window.__ckSendSpritesToMain()
+      } catch (e) {}
+      toggleFeature("chat")
      }), kbToggleBtn.addEventListener("click", () => toggleFeature("kb")),
      function() {
       const e = document.getElementById("ptTitle");
